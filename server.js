@@ -18,6 +18,69 @@ app.use(express.json())
 ===================== */
 connectDB()
 
+const users = [
+  {
+    id: 1,
+    name: "Ali",
+    age: 18,
+    image: "https://randomuser.me/api/portraits/men/1.jpg"
+  },
+  {
+    id: 2,
+    name: "Vali",
+    age: 20,
+    image: "https://randomuser.me/api/portraits/men/2.jpg"
+  },
+  {
+    id: 3,
+    name: "Hasan",
+    age: 22,
+    image: "https://randomuser.me/api/portraits/men/3.jpg"
+  },
+  {
+    id: 4,
+    name: "Husan",
+    age: 19,
+    image: "https://randomuser.me/api/portraits/men/4.jpg"
+  },
+  {
+    id: 5,
+    name: "Aziz",
+    age: 21,
+    image: "https://randomuser.me/api/portraits/men/5.jpg"
+  },
+  {
+    id: 6,
+    name: "Sardor",
+    age: 23,
+    image: "https://randomuser.me/api/portraits/men/6.jpg"
+  },
+  {
+    id: 7,
+    name: "Bekzod",
+    age: 18,
+    image: "https://randomuser.me/api/portraits/men/7.jpg"
+  },
+  {
+    id: 8,
+    name: "Jasur",
+    age: 24,
+    image: "https://randomuser.me/api/portraits/men/8.jpg"
+  },
+  {
+    id: 9,
+    name: "Temur",
+    age: 20,
+    image: "https://randomuser.me/api/portraits/men/9.jpg"
+  },
+  {
+    id: 10,
+    name: "Oybek",
+    age: 22,
+    image: "https://randomuser.me/api/portraits/men/10.jpg"
+  }
+];
+
 /* =====================
    AUTH – REGISTER
 ===================== */
@@ -98,6 +161,10 @@ app.post('/auth/login', async (req, res) => {
     }
 })
 
+app.get("/users", (req, res) => {
+    res.status(200).json({users})
+})
+
 app.get('/students', protect, async (req, res) => {
     try {
         const students = await Student.find()
@@ -108,15 +175,15 @@ app.get('/students', protect, async (req, res) => {
 })
 
 
-app.post('/students', protect, async (req, res) => {
-    try {
-        const student = new Student(req.body)
-        const savedStudent = await student.save()
-        res.status(201).json(savedStudent)
-    } catch (error) {
-        res.status(400).json({ message: error.message })
-    }
-})
+// app.post('++', protect, async (req, res) => {
+//     try {
+//         const student = new Student(req.body)
+//         const savedStudent = await student.save()
+//         res.status(201).json(savedStudent)
+//     } catch (error) {
+//         res.status(400).json({ message: error.message })
+//     }
+// })
 
 
 /* =====================
